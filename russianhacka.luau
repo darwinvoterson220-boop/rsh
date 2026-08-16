@@ -2173,9 +2173,9 @@
                     function cfg.set(bool) 
                         cfg.enabled = bool  -- держим enabled в синхроне, чтобы клики всегда давали правильное состояние
                         accent.Visible = bool 
-                        cfg.callback(bool)
 
-                        flags[cfg.flag] = bool
+                        flags[cfg.flag] = bool  -- сначала пишем флаг...
+                        cfg.callback(bool)      -- ...потом вызываем callback (иначе refresh_elements видит старый флаг)
 
                         if cfg.folding then 
                             cfg.background.Visible = bool
