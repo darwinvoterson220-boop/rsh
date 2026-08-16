@@ -2008,7 +2008,6 @@
         -- Elements     
             function library:addToggle(options) 
                 local cfg = {
-                    enabled = options.enabled or nil,
                     name = options.name or "Toggle",
                     flag = options.flag or tostring(random(1,9999999)),
                     
@@ -2016,6 +2015,7 @@
                     folding = options.folding or false, 
                     callback = options.callback or function() end,
                 }
+                cfg.enabled = cfg.default  -- синхронизируем enabled с default, чтобы первый клик переключал верно
 
                 -- Instances 
                     local toggle = library:create("TextLabel", {
@@ -2171,6 +2171,7 @@
 
                 -- Functions 
                     function cfg.set(bool) 
+                        cfg.enabled = bool  -- держим enabled в синхроне, чтобы клики всегда давали правильное состояние
                         accent.Visible = bool 
                         cfg.callback(bool)
 
@@ -2188,13 +2189,11 @@
 
                 -- Connections
                     toggle_button.MouseButton1Click:Connect(function()
-                        cfg.enabled = not cfg.enabled 
-                        cfg.set(cfg.enabled)
+                        cfg.set(not cfg.enabled)
                     end)
 
                     text.MouseButton1Click:Connect(function()
-                        cfg.enabled = not cfg.enabled 
-                        cfg.set(cfg.enabled)
+                        cfg.set(not cfg.enabled)
                     end)
                 -- 
 
